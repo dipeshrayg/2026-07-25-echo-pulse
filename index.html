@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Pulse</title>
+    <style>
+        /* General reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background: black;
+            color: #33ff33; /* Green phosphor */
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #terminal {
+            background: black;
+            border: 3px solid #33ff33;
+            padding: 20px;
+            box-shadow: 0 0 20px #33ff33;
+            width: 90%;
+            max-width: 800px;
+            height: 400px;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output {
+            flex-grow: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-bottom: 10px;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .input-line {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-line span {
+            color: #33ff33;
+            margin-right: 8px;
+        }
+
+        #input {
+            background: transparent;
+            border: none;
+            color: #33ff33;
+            flex-grow: 1;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #input:focus {
+            border-bottom: 1px solid #33ff33;
+        }
+
+        #input::placeholder {
+            color: #228b22;
+            opacity: 0.8;
+        }
+
+        #trigger-button {
+            background: #33ff33;
+            color: black;
+            border: none;
+            padding: 5px 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s ease;
+        }
+
+        #trigger-button:hover {
+            background: #228b22;
+        }
+
+        #trigger-button:active {
+            background: #156a00;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 95%, rgba(0, 0, 0, 0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+            animation: flicker 0.1s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 0.9;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Accessibility Improvements */
+        #input:focus::placeholder {
+            color: #33ff33;
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal" role="application" aria-label="Retro Terminal Interface">
+        <div class="output" id="output" aria-live="polite"></div>
+        <div class="input-container">
+            <div class="input-line">
+                <span>&gt;</span>
+                <input id="input" type="text" placeholder="Type a command..." aria-label="Command Input Field">
+                <button id="trigger-button" aria-label="Execute Command">Run</button>
+            </div>
+        </div>
+        <div class="scanlines"></div>
+    </div>
+
+    <div class="controls" aria-label="Control Panel">
+        <label for="slider">Sound Frequency:</label>
+        <input type="range" id="slider" min="100" max="2000" value="500" aria-label="Adjust Sound Frequency">
+        <button id="pause-button" aria-label="Pause Sounds">Pause Sounds</button>
+        <button id="restart-button" aria-label="Restart Sounds">Restart Sounds</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
